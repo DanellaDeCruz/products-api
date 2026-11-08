@@ -25,6 +25,13 @@ public class ProductService {
     }
 
     public Product addProduct(Product product){
+
+        if(product instanceof DigitalProduct){
+            ((DigitalProduct) product).applyDiscount(0.15);
+        }else if(product instanceof PhysicalProduct){
+            ((PhysicalProduct)product).applyDiscount(0.18);
+        }
+
         product.setId(nextId++);
         products.add(product);
         return product;

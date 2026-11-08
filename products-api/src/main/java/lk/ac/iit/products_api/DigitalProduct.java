@@ -1,9 +1,10 @@
 package lk.ac.iit.products_api;
 
-public class DigitalProduct extends Product {
+public class DigitalProduct extends Product implements Discountable{
 
     private String downloadUrl;
     private double fileSizeMB;
+    private double discountedPrice;
 
     public DigitalProduct(){
 
@@ -21,6 +22,24 @@ public class DigitalProduct extends Product {
 
     public double getFileSizeMB(){
         return fileSizeMB;
+    }
+
+    @Override
+    public String getSummary(){
+        return "Digital: Name: "+ getName() + " | Price: "+ getPrice() + " | Download URL: "+ downloadUrl + " | File size: "+ fileSizeMB;
+    }
+
+    @Override
+    public void applyDiscount(double rate){
+        discountedPrice = getPrice()*(1-rate);
+    }
+
+    public double getDiscountedPrice(){
+        return discountedPrice;
+    }
+
+    public void setDiscountedPrice(double discountedPrice){
+        this.discountedPrice = discountedPrice;
     }
 
 }
