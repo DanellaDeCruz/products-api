@@ -1,4 +1,4 @@
-package lk.ac.iit.products_api;
+package uk.ac.westminster.products_api.model;
 
 public class PhysicalProduct extends Product implements Discountable{
 

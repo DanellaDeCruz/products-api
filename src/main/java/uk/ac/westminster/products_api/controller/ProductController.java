@@ -1,4 +1,8 @@
-package lk.ac.iit.products_api;
+package uk.ac.westminster.products_api.controller;
+
+import uk.ac.westminster.products_api.model.DigitalProduct;
+import uk.ac.westminster.products_api.model.Product;
+import uk.ac.westminster.products_api.service.ProductService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

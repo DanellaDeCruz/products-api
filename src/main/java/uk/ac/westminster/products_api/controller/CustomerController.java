@@ -1,4 +1,7 @@
-package lk.ac.iit.products_api;
+package uk.ac.westminster.products_api.controller;
+
+import uk.ac.westminster.products_api.model.Address;
+import uk.ac.westminster.products_api.model.Customer;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
