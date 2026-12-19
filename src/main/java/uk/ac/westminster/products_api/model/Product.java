@@ -10,7 +10,7 @@ public abstract class Product {
     public Product(Long id, String name, double price){
         this.id = id;
         this.name = name;
-        this.price = price;
+        setPrice(price); //use the setter so the "no negative price" rule also applies here
     }
 
     public Long getId(){
@@ -36,6 +36,9 @@ public abstract class Product {
     }
 
     public void setPrice(double price){
+        if(price < 0){
+            throw new IllegalArgumentException("Price cannot be negative");
+        }
         this.price = price;
     }
 

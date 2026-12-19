@@ -31,7 +31,10 @@ public class PhysicalProduct extends Product implements Discountable{
 
     @Override
     public void applyDiscount(double rate){
-        double capped = Math.min(rate,20);
+        if(rate < 0){
+            throw new IllegalArgumentException("Discount rate cannot be negative");
+        }
+        double capped = Math.min(rate,0.20); //physical products get at most 20% off
         discountedPrice = getPrice()*(1-capped);
     }
 
