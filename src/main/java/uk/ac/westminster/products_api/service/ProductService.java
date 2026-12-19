@@ -1,15 +1,14 @@
 package uk.ac.westminster.products_api.service;
 
+import uk.ac.westminster.products_api.exception.ProductNotFoundException;
 import uk.ac.westminster.products_api.model.DigitalProduct;
 import uk.ac.westminster.products_api.model.PhysicalProduct;
 import uk.ac.westminster.products_api.model.Product;
 
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.DeleteMapping;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ProductService {
@@ -41,9 +40,13 @@ public class ProductService {
         return product;
     }
 
-    //convert product to stream, then filter then check for the id, catch it and recovery code
-    public Optional<Product> getProductById(Long id){
-        return products.stream().filter(product->product.getId().equals(id)).findFirst();
+    //convert product to stream, then filter then check for the id
+    //if nothing matches, throw ProductNotFoundException (GlobalExceptionHandler turns it into a 404)
+    public Product getProductById(Long id){
+        return products.stream()
+                .filter(product->product.getId().equals(id))
+                .findFirst()
+                .orElseThrow(() -> new ProductNotFoundException(id));
 
         //option one
 //      for(Product product: products){
@@ -54,6 +57,7 @@ public class ProductService {
 //      return null;
     }
     public void deleteProduct(Long id){
+        getProductById(id); //throws ProductNotFoundException if the id does not exist
         products.removeIf(p->p.getId().equals(id));
     }
 

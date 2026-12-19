@@ -14,14 +14,15 @@ public class ProductController {
     @Autowired
     private ProductService productService;
 
-//    @GetMapping("/{id}")
-//    public Product getById(@PathVariable Long id){
-//        return new Product(id,"Laptop", 999.999);
-//    }
-
     @GetMapping("/products")
     public List<Product> getAllProducts(){
         return productService.getAllProducts();
+    }
+
+    //no null check needed here: if the id is missing the service throws ProductNotFoundException
+    @GetMapping("/products/{id}")
+    public Product getProductById(@PathVariable Long id){
+        return productService.getProductById(id);
     }
 
     @PostMapping("/products")
