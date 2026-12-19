@@ -4,27 +4,26 @@ import uk.ac.westminster.products_api.exception.ProductNotFoundException;
 import uk.ac.westminster.products_api.model.DigitalProduct;
 import uk.ac.westminster.products_api.model.PhysicalProduct;
 import uk.ac.westminster.products_api.model.Product;
+import uk.ac.westminster.products_api.repository.ProductRepository;
 
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class ProductService {
 
-    private List<Product> products = new ArrayList<>();
-    private  Long nextId = 1L;
+    //depends on the interface, not on InMemoryProductRepository
+    private final ProductRepository productRepository;
 
-    public ProductService(){
-        products.add(new DigitalProduct(nextId++, "Clean code (E-book)", 29.99, "/downloads/clean-code.pdf", 4.2));
-        products.add(new PhysicalProduct(nextId++, "27-inch Monitor", 249.99, 5.4, "61cm x 41cm x 18cm"));
+    //constructor injection: Spring passes in the ProductRepository bean.
+    //no @Autowired needed because there is only one constructor
+    public ProductService(ProductRepository productRepository){
+        this.productRepository = productRepository;
     }
 
-
     public List<Product> getAllProducts(){
-
-        return products;
+        return productRepository.findAll();
     }
 
     public Product addProduct(Product product){
@@ -35,36 +34,25 @@ public class ProductService {
             ((PhysicalProduct)product).applyDiscount(0.18);
         }
 
-        product.setId(nextId++);
-        products.add(product);
-        return product;
+        //a POST always creates a new product, so ignore any id the client sent
+        product.setId(null);
+        return productRepository.save(product);
     }
 
-    //convert product to stream, then filter then check for the id
     //if nothing matches, throw ProductNotFoundException (GlobalExceptionHandler turns it into a 404)
     public Product getProductById(Long id){
-        return products.stream()
-                .filter(product->product.getId().equals(id))
-                .findFirst()
+        return productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
-
-        //option one
-//      for(Product product: products){
-//            if (product.getId().equals(id)){
-//                return product;
-//            }
-//        }
-//      return null;
     }
+
     public void deleteProduct(Long id){
         getProductById(id); //throws ProductNotFoundException if the id does not exist
-        products.removeIf(p->p.getId().equals(id));
+        productRepository.deleteById(id);
     }
 
     public List<Product> findByName(String name) {
-        return products.stream()
+        return productRepository.findAll().stream()
                 .filter(p -> p.getName().contains(name))
                 .toList();
     }
 }
-
